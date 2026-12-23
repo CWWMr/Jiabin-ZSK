@@ -52,6 +52,7 @@ USR		Linux 用户应用程序
 SYS		特权程序、部分系统任务
 
 **处理器复位后进入SVC模式**
+
             芯片上电复位
                   │
                   ▼
@@ -93,12 +94,17 @@ UND模式    SP_und
 
 CPSR 寄存器 **当前程序状态寄存器**
 
-31  30  29  28                  9  8  7  6  5  4  3  2  1  0
-┌───┬───┬───┬───┬─────────────┬──┬──┬──┬──┬──┬──────────────┐
-│ N │ Z │ C │ V │    其他位    │ E│ A│ I│ F│ T│    M[4:0]    │
-└───┴───┴───┴───┴─────────────┴──┴──┴──┴──┴──┴──────────────┘
-                                                ↑
-                                           处理器工作模式
+<img width="432" height="141" alt="image" src="https://github.com/user-attachments/assets/48101c87-b905-4da6-a920-57fd2a66298d" />
 
+**bic r0, r0, #0x1f**
+r0 = r0 & (~0x1F);
+按位清除
 
+**orr r0, r0, #0x13**
+按位或
+
+## 不同工作模式拥有不同的 SP
+
+<img width="789" height="363" alt="image" src="https://github.com/user-attachments/assets/650d5633-4169-42a1-809a-1af22a7cf32e" />
+<img width="765" height="474" alt="image" src="https://github.com/user-attachments/assets/7f538dd2-be0b-4a80-bda7-7e3b358a4217" />
 
